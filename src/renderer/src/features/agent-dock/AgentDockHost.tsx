@@ -83,6 +83,7 @@ import { useChannels } from "../channels/channels-context";
 import { browserSecretVault } from "../conversation/browser-secret-vault";
 import { useConversation } from "../conversation/conversation-context";
 import { useConversationController } from "../conversation/conversation-controller-context";
+import { promptAnswersKey, promptRequestKey } from "../conversation/conversation-keys";
 import { latestVisibleAgentMessageId } from "../conversation/conversation-read-state";
 import { useDesktopMediaApproval } from "../conversation/desktop-media-approval";
 import {
@@ -229,6 +230,7 @@ function createServerDock(serverId: string, options: { readWhenHidden: boolean }
     respondToBrowserTakeoverRequest,
     queues,
   } = useTurns();
+  const { submitPromptAnswers } = useConversationController();
   const { asOwn, isOwnSender } = useDockReader();
   const threadWaits = createMemo(() => threadWaitsOf(pendingPrompts(), approvals()));
   const waitingThread = (agentId: string) =>
@@ -842,7 +844,11 @@ function createServerDock(serverId: string, options: { readWhenHidden: boolean }
     ): Promise<boolean> {
       const event = pendingPrompts()[attentionKey(agentId, threadId)];
       const turnId = event?.type === "prompt" ? event.turnId : null;
-      const done = await answerPromptRequest(agentId, threadId, requestId, answers);
+      const send = () => answerPromptRequest(agentId, threadId, requestId, answers);
+      const key = promptRequestKey(turnId ?? undefined, requestId);
+      const done = await (key === null
+        ? send()
+        : submitPromptAnswers(promptAnswersKey(serverId, agentId, key), answers, undefined, send));
       if (!done) failed(answerKey("prompt", agentId, requestId));
       else if (turnId !== null && !disposed) presentPromptResolution(agentId, turnId, requestId);
       return done;

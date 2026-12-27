@@ -27,6 +27,7 @@ import { noteLateCardAnswer } from "../speech/speech-replies";
 import { browserElementNotesMessage } from "./browser-element-notes-message";
 import { answerBrowserSecret } from "./browser-secret-answer";
 import { browserSecretVault } from "./browser-secret-vault";
+import { promptRequestKey } from "./conversation-keys";
 import { conversationPort } from "./conversation-port";
 import { conversationRuntime } from "./conversation-runtime";
 import { useConversationViewScope } from "./conversation-scope";
@@ -60,6 +61,8 @@ export function BrowserDockAdapter(adapterProps: { tab: BrowserTab | undefined; 
     localSignIn,
     openExternalMessageUrl,
     setActiveRightPanel,
+    submitPromptAnswers,
+    typedPromptAnswersKey,
   } = useConversationViewScope();
   const { t } = useText();
   const control = () => (adapterProps.tab ? browserControlForTab(adapterProps.tab) : undefined);
@@ -254,7 +257,7 @@ export function BrowserDockAdapter(adapterProps: { tab: BrowserTab | undefined; 
       const target = currentTarget();
       const draft = currentDraft();
       const prompt = asked.prompt;
-      void props.onAnswerPrompt({ [asked.first.id]: [answer] }).then((done) => {
+      void submitAnswers(prompt, { [asked.first.id]: [answer] }).then((done) => {
         if (!done) return;
         presentResolution(prompt);
         if (target) clearSubmittedDraft(target, { ...draft, attachments: [] });
@@ -264,11 +267,17 @@ export function BrowserDockAdapter(adapterProps: { tab: BrowserTab | undefined; 
     void submitComposer();
   }
 
+  function submitAnswers(prompt: NonNullable<typeof props.prompt>, answers: Record<string, string[]>) {
+    const key = promptRequestKey(prompt.turnId, prompt.requestId);
+    if (key === null) return props.onAnswerPrompt(answers);
+    return submitPromptAnswers(typedPromptAnswersKey(key), answers, undefined, props.onAnswerPrompt);
+  }
+
   async function answerPrompt(requestId: string | number, answers: Record<string, string[]>): Promise<boolean> {
     const asked = question();
     if (asked?.card?.kind !== "prompt" || String(asked.prompt.requestId) !== String(requestId)) return false;
     const prompt = asked.prompt;
-    const done = await sendAnswer(promptCardKey(prompt), () => props.onAnswerPrompt(answers));
+    const done = await sendAnswer(promptCardKey(prompt), () => submitAnswers(prompt, answers));
     if (done) presentResolution(prompt);
     return done;
   }

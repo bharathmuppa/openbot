@@ -47,6 +47,7 @@ import type {
   SidebarFilePreview,
   VoiceLiveTranscript,
 } from "./conversation-types";
+import { createPromptSubmissions } from "./prompt-submissions";
 import type { PromptSuggestion } from "./prompt-suggestions";
 import { restoredAttachmentKeys } from "./restored-draft-attachments";
 import { readStoredSidePanels, writeSidePanelsOnChange } from "./side-panel-storage";
@@ -184,6 +185,7 @@ export function createStableConversationState(
   );
   const pendingSends = createPendingSendStore();
   const attachmentUploads = createAttachmentUploadStore();
+  const promptSubmissions = createPromptSubmissions();
   const [promptSuggestions, setPromptSuggestions] = createStore<Record<string, PromptSuggestion>>({});
   const [typedPromptAnswers, setTypedPromptAnswers] = createStore<Record<string, Record<string, string>>>({});
   const restoredAttachmentDraftKeys = restoredAttachmentKeys(storedDrafts?.agents);
@@ -460,6 +462,7 @@ export function createStableConversationState(
         delete current[key];
       });
     },
+    ...promptSubmissions,
     typedPromptAnswers,
     keepTypedPromptAnswers(key: string, answers: Record<string, string> | undefined) {
       setTypedPromptAnswers((kept) => {

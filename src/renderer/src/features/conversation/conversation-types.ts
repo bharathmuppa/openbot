@@ -35,6 +35,7 @@ import type {
   UpdateCustomProviderInput,
   WorkspaceDirectory,
 } from "@openbot/contracts/ipc";
+import type { UiBlockState } from "@openbot/contracts/ui-blocks";
 import type {
   AgentMessage,
   AgentProfile,
@@ -100,6 +101,7 @@ export type BrowserTakeoverRequest = Extract<AgentEvent, { type: "browser-takeov
 export type PromptAnswerOptions = {
   onError?: ((cause: unknown) => void) | undefined;
   skipped?: boolean | undefined;
+  state?: UiBlockState | undefined;
 };
 export type PromptAnswer = (answers: Record<string, string[]>, callbacks?: PromptAnswerOptions) => Promise<boolean>;
 
