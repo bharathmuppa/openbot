@@ -26,10 +26,6 @@ export function promptRequestKey(turnId: string | undefined, requestId: string |
   return JSON.stringify([turnId, String(requestId)]);
 }
 
-export function promptAnswersKey(serverId: string, ownerId: string, promptKey: string): string {
-  return JSON.stringify([agentConversationKey(serverId, ownerId), promptKey]);
-}
-
 export function messagePromptRequestKey(message: {
   turnId?: string | undefined;
   questionPrompt?: { requestId: string | number } | undefined;

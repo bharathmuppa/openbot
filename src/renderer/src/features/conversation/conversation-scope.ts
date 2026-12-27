@@ -83,13 +83,7 @@ import { createChangeMarkerActions } from "./change-marker-actions";
 import type { ChatSearchMatch } from "./chat-search";
 import { appendDraftText, EMPTY_DRAFT } from "./composer-draft";
 import { useConversationController } from "./conversation-controller-context";
-import {
-  agentConversationKey,
-  composerDraftKey,
-  promptAnswersKey,
-  promptRequestKey,
-  threadDraftKey,
-} from "./conversation-keys";
+import { agentConversationKey, composerDraftKey, promptRequestKey, threadDraftKey } from "./conversation-keys";
 import { conversationPort } from "./conversation-port";
 import { conversationRuntime, discardDraft } from "./conversation-runtime";
 import type {
@@ -1710,7 +1704,7 @@ export function createConversationViewScope(props: ConversationProps) {
   const [draftHeldPromptKey, setDraftHeldPromptKey] = createSignal<string | null>(null);
   let unsentPromptAnswer: { chat: string; key: string; text: string } | undefined;
   const typedPromptAnswersKey = (promptKey: string) =>
-    promptAnswersKey(props.server?.id ?? "local", conversationOwnerId(props) ?? "", promptKey);
+    JSON.stringify([agentConversationKey(props.server?.id ?? "local", conversationOwnerId(props) ?? ""), promptKey]);
   const typedPromptAnswersOf = (promptKey: string | null) =>
     promptKey === null ? undefined : controller.typedPromptAnswers[typedPromptAnswersKey(promptKey)];
   const confirmingActions = new Map<string, { key: string; actionId: string }>();

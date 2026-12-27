@@ -126,8 +126,9 @@ function createSubmission(props: UiBlockPromptProps) {
       return false;
     });
     sending = false;
-    if (accepted) showSent(submission.state ?? { status: "closed" });
-    else showFailure(submission.failure ?? failure);
+    if (!accepted) showFailure(submission.failure ?? failure);
+    else if (submission.state) showSent(submission.state);
+    else props.onAnswered?.();
   }
   onSettled(() => {
     if (sent) void followSent(sent);
