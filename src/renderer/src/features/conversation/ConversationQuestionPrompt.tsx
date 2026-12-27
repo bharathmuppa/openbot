@@ -22,7 +22,7 @@ export function ConversationQuestionPrompt(props: {
     openExternalMessageUrl,
     keepUnsentPromptAnswer,
     keepTypedPromptAnswers,
-    typedPromptAnswersKey,
+    openChatAnswersKey,
     typedPromptAnswersOf,
     promptSubmissionOf,
     submitPromptAnswers,
@@ -68,7 +68,7 @@ export function ConversationQuestionPrompt(props: {
         };
         const presentResolution = () =>
           view.onPromptResolutionPresented?.(entry.prompt.agentId, entry.prompt.turnId, entry.prompt.requestId);
-        const answersKey = untrack(() => typedPromptAnswersKey(entry.key));
+        const answersKey = untrack(() => openChatAnswersKey(entry.key));
         const answer = (answers: Record<string, string[]>, options?: PromptAnswerOptions) =>
           followAnswer(
             entry.prompt,

@@ -206,6 +206,8 @@ export const messages = defineMessages("error.backend", {
   "error.backend.routineRunGone": "This routine run no longer exists.",
   "error.backend.routineProviderFailures":
     "Provider requests failed in the last three scheduled runs of “{name}”. The schedule is still active. Check the run history and the agent’s model.",
+  "error.backend.routineProviderFailuresSlowed":
+    "Provider requests failed in the last three scheduled runs of “{name}”. OpenBot runs it less often until a run succeeds. Check the run history and the agent’s model.",
   "error.backend.routineRunFailedNoReason":
     "The run stopped with an error, but no reason came with it. Open the run to see what the agent did.",
   "error.backend.routineRunNotStarted": "OpenBot could not open the agent's folder, so this run did not start.",
@@ -435,6 +437,8 @@ export const messages = defineMessages("error.backend", {
     "{provider} cannot use the MCP server {name} because it does not accept the tool name {tool}. Other providers can still use {name}.",
   "error.backend.mcpServerToolSchemaUnsupported":
     "{provider} cannot use the MCP server {name}, because its tool {tool} has an input format that {provider} does not support. {provider} agents work without {name}. Agents with other providers can still use it.",
+  "error.backend.mcpServerToolsLeftOut":
+    "{provider} does not accept these tools of the MCP server {name}: {tools}. Its other tools work. Agents with other providers can use all of them.",
   "error.backend.mcpServerToolCheckPending":
     "{provider} agents do not use the MCP server {name} in this chat, because {name} did not send its tool list in time. A later chat can use {name} when OpenBot has checked its tools.",
   "error.backend.mcpServerStartAbandoned":

@@ -222,6 +222,8 @@ export const messages = {
   "error.backend.routineRunGone": "Deze routine-uitvoering bestaat niet meer.",
   "error.backend.routineProviderFailures":
     "Verzoeken aan de aanbieder zijn mislukt bij de laatste drie geplande uitvoeringen van ‘{name}’. Het schema is nog actief. Controleer de uitvoeringsgeschiedenis en het model van de agent.",
+  "error.backend.routineProviderFailuresSlowed":
+    "Verzoeken aan de aanbieder zijn mislukt bij de laatste drie geplande uitvoeringen van ‘{name}’. OpenBot voert deze minder vaak uit tot een uitvoering lukt. Controleer de uitvoeringsgeschiedenis en het model van de agent.",
   "error.backend.routineRunFailedNoReason":
     "De run is gestopt met een fout, maar zonder reden. Open de run om te zien wat de agent deed.",
   "error.backend.routineRunNotStarted": "OpenBot kon de map van de agent niet openen, dus deze run is niet gestart.",
@@ -466,6 +468,8 @@ export const messages = {
     "{provider} kan de MCP-server {name} niet gebruiken omdat de toolnaam {tool} niet is toegestaan. Andere providers kunnen {name} blijven gebruiken.",
   "error.backend.mcpServerToolSchemaUnsupported":
     "{provider} kan de MCP-server {name} niet gebruiken, omdat de tool {tool} een invoerformaat heeft dat {provider} niet ondersteunt. {provider}-agenten werken zonder {name}. Agenten met andere providers kunnen hem nog gebruiken.",
+  "error.backend.mcpServerToolsLeftOut":
+    "{provider} accepteert deze tools van de MCP-server {name} niet: {tools}. De andere tools van {name} werken. Agenten met andere providers kunnen alle tools ervan gebruiken.",
   "error.backend.mcpServerToolCheckPending":
     "{provider}-agenten gebruiken de MCP-server {name} niet in deze chat, omdat {name} zijn toollijst niet op tijd heeft gestuurd. Een latere chat kan {name} gebruiken zodra OpenBot de tools heeft gecontroleerd.",
   "error.backend.mcpServerStartAbandoned":

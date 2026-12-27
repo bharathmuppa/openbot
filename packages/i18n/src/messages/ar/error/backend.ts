@@ -198,6 +198,8 @@ export const messages = {
   "error.backend.routineRunGone": "تشغيل المهمة الدورية هذا لم يعد موجودًا.",
   "error.backend.routineProviderFailures":
     "فشلت طلبات المزوّد في آخر ثلاث عمليات تشغيل مجدولة للروتين «{name}». لا يزال الجدول نشطًا. تحقق من سجل التشغيل ونموذج الوكيل.",
+  "error.backend.routineProviderFailuresSlowed":
+    "فشلت طلبات المزوّد في آخر ثلاث عمليات تشغيل مجدولة للروتين «{name}». يشغّلها OpenBot بوتيرة أقل حتى ينجح أحد عمليات التشغيل. تحقق من سجل التشغيل ونموذج الوكيل.",
   "error.backend.routineRunFailedNoReason":
     "توقف التشغيل بسبب خطأ، لكن لم يصل معه أي سبب. افتح التشغيل لترى ما فعله الوكيل.",
   "error.backend.routineRunNotStarted": "تعذّر على OpenBot فتح مجلد الوكيل، لذلك لم يبدأ هذا التشغيل.",
@@ -418,6 +420,8 @@ export const messages = {
     "لا يمكن لـ {provider} استخدام خادم MCP ‏{name} لأنه لا يقبل اسم الأداة {tool}. لا يزال بإمكان المزوّدين الآخرين استخدام {name}.",
   "error.backend.mcpServerToolSchemaUnsupported":
     "لا يمكن لـ {provider} استخدام خادم MCP {name}، لأن أداته {tool} لها تنسيق إدخال لا يدعمه {provider}. يعمل وكلاء {provider} بدون {name}. ولا يزال بإمكان الوكلاء مع مزوّدين آخرين استخدامه.",
+  "error.backend.mcpServerToolsLeftOut":
+    "لا يقبل {provider} هذه الأدوات من خادم MCP {name}: {tools}. تعمل الأدوات الأخرى في {name}. ويمكن للوكلاء مع مزوّدين آخرين استخدام جميع أدواته.",
   "error.backend.mcpServerToolCheckPending":
     "لا يستخدم وكلاء {provider} خادم MCP {name} في هذه الدردشة، لأن {name} لم يرسل قائمة أدواته في الوقت المحدد. يمكن لدردشة لاحقة استخدام {name} بعد أن يتحقق OpenBot من أدواته.",
   "error.backend.mcpServerStartAbandoned":

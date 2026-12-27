@@ -213,6 +213,8 @@ export const messages = {
   "error.backend.routineRunGone": "Bu rutin çalıştırması artık mevcut değil.",
   "error.backend.routineProviderFailures":
     "“{name}” için planlanan son üç çalıştırmada sağlayıcı istekleri başarısız oldu. Zamanlama hâlâ etkin. Çalıştırma geçmişini ve ajanın modelini kontrol edin.",
+  "error.backend.routineProviderFailuresSlowed":
+    "“{name}” için planlanan son üç çalıştırmada sağlayıcı istekleri başarısız oldu. Bir çalıştırma başarılı olana kadar OpenBot onu daha seyrek çalıştırır. Çalıştırma geçmişini ve ajanın modelini kontrol edin.",
   "error.backend.routineRunFailedNoReason":
     "Çalıştırma bir hatayla durdu, ancak bir neden gelmedi. Ajanın ne yaptığını görmek için çalıştırmayı açın.",
   "error.backend.routineRunNotStarted": "OpenBot ajanın klasörünü açamadı, bu yüzden bu çalıştırma başlamadı.",
@@ -439,6 +441,8 @@ export const messages = {
     "{provider}, {tool} araç adını kabul etmediği için {name} MCP sunucusunu kullanamıyor. Diğer sağlayıcılar {name} sunucusunu kullanmaya devam edebilir.",
   "error.backend.mcpServerToolSchemaUnsupported":
     "{provider}, {name} MCP sunucusunu kullanamıyor, çünkü {tool} aracının giriş biçimini {provider} desteklemiyor. {provider} ajanları {name} olmadan çalışır. Diğer sağlayıcılara sahip ajanlar onu kullanmaya devam edebilir.",
+  "error.backend.mcpServerToolsLeftOut":
+    "{provider}, {name} MCP sunucusunun şu araçlarını kabul etmiyor: {tools}. {name} sunucusunun diğer araçları çalışır. Diğer sağlayıcılara sahip ajanlar tüm araçlarını kullanabilir.",
   "error.backend.mcpServerToolCheckPending":
     "{name} araç listesini zamanında göndermediği için {provider} ajanları bu sohbette {name} MCP sunucusunu kullanmıyor. OpenBot araçlarını kontrol ettikten sonra sonraki bir sohbet {name} sunucusunu kullanabilir.",
   "error.backend.mcpServerStartAbandoned":
