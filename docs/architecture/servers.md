@@ -812,7 +812,9 @@ after 30 minutes. `POST /v1/instance-transfer/apply` takes `{ token, keys, inclu
 and answers the new agents by id and name, which the client reads with the agent list.
 `POST /v1/instance-transfer/discard` releases the token. `instance-transfer-v1` export has no chat
 history; the desktop export screen offers "Include chat history" only for this computer's server and
-a host with `instance-transfer-chunks-v1`. On desktop, main opens both dialogs and moves
+a host with `instance-transfer-chunks-v1`. A host without it ignores the messages in a file and does not
+say so, so each client looks for message parts in the ZIP directory of the chosen file and puts a notice
+first in the preview warnings (`withMessagesLeftOutNotice`). On desktop, main opens both dialogs and moves
 the file (`instance-transfer:*` is server-scoped). The web client does not show the Transfer section: its
 downloads are limited to 10 MB.
 

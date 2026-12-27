@@ -207,7 +207,7 @@ import { Effect, Schema } from "effect";
 import { base64ToBytes, bytesToBase64 } from "./base64";
 import { decodeChannelThreadPage, readChannelThreadPages } from "./channel-thread-pages";
 import type { RemoteFileUpload, RemoteFileUploadSource } from "./file-upload";
-import { copyTransfer } from "./instance-transfer-copy";
+import { copyTransfer, type TransferFileReader, withMessagesLeftOutNotice } from "./instance-transfer-copy";
 import {
   createOnceAgentRoutine,
   createOnceChannelRoutine,
@@ -771,18 +771,23 @@ export const downloadInstanceTransfer = Effect.fn("TeamClient.downloadInstanceTr
   );
 });
 
-export function copiedTransferUpload(upload: RemoteFileUpload): RemoteFileUpload | null {
-  const { base64 } = upload;
+function uploadReader({ base64 }: RemoteFileUpload): TransferFileReader {
   const padding = base64.endsWith("==") ? 2 : base64.endsWith("=") ? 1 : 0;
   const read = (offset: number, length: number) => {
     const first = Math.floor(offset / 3);
     const bytes = base64ToBytes(base64.slice(first * 4, Math.ceil((offset + length) / 3) * 4));
     return bytes.subarray(offset - first * 3, offset - first * 3 + length);
   };
-  const copy = copyTransfer({ size: Math.floor((base64.length * 3) / 4) - padding, read });
+  return { size: Math.floor((base64.length * 3) / 4) - padding, read };
+}
+
+export function copiedTransferUpload(upload: RemoteFileUpload): RemoteFileUpload | null {
+  const { base64 } = upload;
+  const file = uploadReader(upload);
+  const copy = copyTransfer(file);
   if (!copy) return null;
   const kept = Math.floor(copy.offset / 3);
-  const rest = read(kept * 3, copy.offset - kept * 3);
+  const rest = file.read(kept * 3, copy.offset - kept * 3);
   const changed = new Uint8Array(rest.length + copy.tail.length);
   changed.set(rest);
   changed.set(copy.tail, rest.length);
@@ -966,6 +971,16 @@ export const stageInstanceTransfer = Effect.fn("TeamClient.stageInstanceTransfer
     }),
   );
 });
+
+export const stageInstanceTransferWithoutMessages = Effect.fn("TeamClient.stageInstanceTransferWithoutMessages")(
+  function* (
+    request: TeamApiRequest,
+    upload: RemoteFileUpload,
+  ): Effect.fn.Return<InstanceTransferPreview, TeamRequestError> {
+    const preview = yield* stageInstanceTransfer(request, upload);
+    return withMessagesLeftOutNotice(preview, uploadReader(upload));
+  },
+);
 
 export const applyInstanceTransferFullCopy = Effect.fn("TeamClient.applyInstanceTransferFullCopy")(function* (
   request: TeamApiRequest,
