@@ -225,6 +225,8 @@ export const messages = {
   "error.backend.routineRunGone": "このルーティンの実行はもう存在しません。",
   "error.backend.routineProviderFailures":
     "「{name}」の直近 3 回の定期実行でプロバイダーへのリクエストが失敗しました。スケジュールは有効なままです。実行履歴とエージェントのモデルを確認してください。",
+  "error.backend.routineProviderFailuresSlowed":
+    "「{name}」の直近 3 回の定期実行でプロバイダーへのリクエストが失敗しました。実行が成功するまで、OpenBot は実行頻度を下げます。実行履歴とエージェントのモデルを確認してください。",
   "error.backend.routineRunFailedNoReason":
     "実行はエラーで停止しましたが、理由は届いていません。実行を開いて、エージェントが何をしたかを確認してください。",
   "error.backend.routineRunNotStarted":
@@ -466,6 +468,8 @@ export const messages = {
     "{provider} はツール名 {tool} を受け付けないため、MCP サーバー {name} を使用できません。他のプロバイダーは引き続き {name} を使用できます。",
   "error.backend.mcpServerToolSchemaUnsupported":
     "{provider} は MCP サーバー {name} を使えません。ツール {tool} の入力形式に {provider} が対応していないためです。{provider} のエージェントは {name} なしで動作します。ほかのプロバイダーのエージェントは引き続き使えます。",
+  "error.backend.mcpServerToolsLeftOut":
+    "{provider} は MCP サーバー {name} の次のツールに対応していません: {tools}。{name} のほかのツールは使えます。ほかのプロバイダーのエージェントはすべてのツールを使えます。",
   "error.backend.mcpServerToolCheckPending":
     "{name} がツール一覧を時間内に送らなかったため、{provider} のエージェントはこのチャットで MCP サーバー {name} を使いません。OpenBot がツールを確認した後のチャットでは {name} を使えます。",
   "error.backend.mcpServerStartAbandoned":

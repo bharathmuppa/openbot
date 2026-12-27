@@ -223,6 +223,8 @@ export const messages = {
   "error.backend.routineRunGone": "Questa esecuzione della routine non esiste più.",
   "error.backend.routineProviderFailures":
     "Le richieste al fornitore non sono riuscite nelle ultime tre esecuzioni pianificate di «{name}». La pianificazione è ancora attiva. Controlla la cronologia delle esecuzioni e il modello dell’agente.",
+  "error.backend.routineProviderFailuresSlowed":
+    "Le richieste al fornitore non sono riuscite nelle ultime tre esecuzioni pianificate di «{name}». OpenBot la esegue meno spesso finché un’esecuzione non riesce. Controlla la cronologia delle esecuzioni e il modello dell’agente.",
   "error.backend.routineRunFailedNoReason":
     "L’esecuzione si è fermata con un errore, ma senza un motivo. Apri l’esecuzione per vedere cosa ha fatto l’agente.",
   "error.backend.routineRunNotStarted":
@@ -462,6 +464,8 @@ export const messages = {
     "{provider} non può usare il server MCP {name} perché non accetta il nome dello strumento {tool}. Gli altri provider possono continuare a usare {name}.",
   "error.backend.mcpServerToolSchemaUnsupported":
     "{provider} non può usare il server MCP {name}, perché il suo strumento {tool} ha un formato di input che {provider} non supporta. Gli agenti {provider} funzionano senza {name}. Gli agenti con altri provider possono ancora usarlo.",
+  "error.backend.mcpServerToolsLeftOut":
+    "{provider} non accetta questi strumenti del server MCP {name}: {tools}. Gli altri strumenti di {name} funzionano. Gli agenti con altri provider possono usare tutti i suoi strumenti.",
   "error.backend.mcpServerToolCheckPending":
     "Gli agenti {provider} non usano il server MCP {name} in questa chat, perché {name} non ha inviato in tempo l’elenco dei suoi strumenti. Una chat successiva può usare {name} quando OpenBot ha controllato i suoi strumenti.",
   "error.backend.mcpServerStartAbandoned":

@@ -177,6 +177,8 @@ export const messages = {
   "error.backend.routineRunGone": "该自动化任务的此次运行已不存在。",
   "error.backend.routineProviderFailures":
     "“{name}”最近三次定时运行时，向提供商发送的请求均失败。计划仍处于启用状态。请检查运行历史记录和智能体的模型。",
+  "error.backend.routineProviderFailuresSlowed":
+    "“{name}”最近三次定时运行时，向提供商发送的请求均失败。在有一次运行成功之前，OpenBot 会降低其运行频率。请检查运行历史记录和智能体的模型。",
   "error.backend.routineRunFailedNoReason": "运行因错误而停止，但没有收到原因。打开这次运行，查看智能体做了什么。",
   "error.backend.routineRunNotStarted": "OpenBot 无法打开智能体的文件夹，因此这次运行没有开始。",
   "error.backend.turnNotStarted": "服务商没有开始这一轮。",
@@ -383,6 +385,8 @@ export const messages = {
     "{provider} 不接受工具名称 {tool}，因此无法使用 MCP 服务器 {name}。其他提供商仍可使用 {name}。",
   "error.backend.mcpServerToolSchemaUnsupported":
     "{provider} 无法使用 MCP 服务器 {name}，因为它的工具 {tool} 的输入格式不受 {provider} 支持。{provider} 智能体会在没有 {name} 的情况下工作。使用其他提供方的智能体仍可使用它。",
+  "error.backend.mcpServerToolsLeftOut":
+    "{provider} 不接受 MCP 服务器 {name} 的这些工具：{tools}。{name} 的其他工具可以使用。使用其他提供方的智能体可以使用它的所有工具。",
   "error.backend.mcpServerToolCheckPending":
     "由于 {name} 没有及时发送工具列表，{provider} 智能体不会在此聊天中使用 MCP 服务器 {name}。OpenBot 检查完它的工具后，之后的聊天可以使用 {name}。",
   "error.backend.mcpServerStartAbandoned": "服务器启动前 {provider} 已停止等待，因此其智能体无法获得此服务器的工具。",

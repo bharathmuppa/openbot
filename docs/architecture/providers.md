@@ -710,6 +710,10 @@ OpenBot unloads a session that has no turn, keeps its identity, and resumes it a
   the routing before it sends `thread/unsubscribe`, so the next turn sends `thread/resume` after the
   unsubscribe. Codex unloads a thread with no subscriber after `thread_unload_delay_secs` (60 s by
   default) with no activity. That unload ends the thread's unified exec processes and its MCP servers.
+  When an MCP server is switched off, edited or removed while a turn runs or starts, the session keeps its old copy
+  (`ThreadLifecycle.holdsRetiredApp`). `CodexIdleSessions` then releases that session 15 s after the turn ends, and
+  not after 5 minutes. A background terminal or a working subagent still holds it, and OpenBot checks again every
+  15 s, so the old copy stops soon after that work ends and not before it (#42916).
   An agent delete sends `thread/archive` after the unsubscribe: Codex ends the thread before it answers,
   so Windows can remove the workspace (#6266).
 - When an agent thread is archived (Archive, `close_task` or an automatic archive), OpenBot also archives its
@@ -2763,9 +2767,12 @@ will not open, the old binding stays in place. The normal missing-session path a
 the imported session is also missing. The OpenBot chat and original Kimi files stay in place.
 
 Before a new or restored session, `McpToolCheck` asks the connected apps for their tool lists.
-It omits an app from Kimi if an input schema exceeds 15,000 UTF-8 bytes. Kimi CLI 1.x also needs
-tool names to start with a letter and contain only ASCII letters, digits, underscores and hyphens.
-Kimi Code can convert the names itself. A failed or slow check leaves the app available. The
+It leaves out each tool with an input schema of more than 15,000 UTF-8 bytes. Kimi Code sends each
+shared definition in the place of its `$ref`, so that size counts. Kimi CLI 1.x sends it as it is, and
+needs tool names that start with a letter and have only ASCII letters, digits, underscores and hyphens.
+`mcp-tool-filter-relay.ts` then listens on `127.0.0.1` for one session, with its own token, and removes
+these tools from `tools/list` answers. An app with no other tools is omitted. A failed or slow check
+leaves the app available. The
 check waits up to 10 seconds and does not launch a local command outside a confined agent.
 A change to the server settings starts a new check.
 
@@ -2889,6 +2896,16 @@ when the Providers page of this computer opens or gets focus, and when an agent 
 names, or all of them when it names none. It waits up to 20 seconds for the provider and its models,
 then answers with the present state, and the start continues. Calls that name no provider read the login
 shell `PATH`, the Windows registry and the version of an outdated CLI at most once in 15 seconds.
+
+The same agent calls start a provider that OpenBot paused after 3 failed starts, one time for each call and
+with the same 20 second wait (`#startPausedForAgent`, #42828). The failures stay counted, so a failed try
+plans no retry of its own, and it shows no alert. After such a try, a call that names the provider starts
+it again only after 30 seconds, and a call that names no provider only after 5 minutes; an action of the user
+on the provider ends this wait. Calls that name no provider start at most two of them at a time. A provider that waits for a fix by the user stays stopped
+(`userMustFixStart`), and one with an open sign-in or a CLI update is not started. The Providers page and the
+automatic refresh do not start a paused provider. Such a start ends after 60 seconds and does not change the
+learned start limit. A message, a refresh, a sign-in, a new key, a CLI update or a switch to off ends it at
+once (`#endAgentStart`), so a program that hangs does not hold an action of the user.
 
 A missing CLI is `not-installed`. On macOS and Linux, with no `OPENBOT_HERMES_PATH`, its row has a
 Download: `HermesInstaller` (`src/main/hermes-installer.ts`) runs the official installer as the
@@ -3388,6 +3405,15 @@ server offers it with `usage-refresh-v1` (`POST /v1/usage/refresh`); without it,
 reading as before. When Claude answers HTTP 429, Claude Code can return its last answer, up to an hour old,
 without a sign of it, so OpenBot takes it as a new reading.
 
+When a Claude read fails, Claude Code answers `rate_limits: null` with no reason, but it writes the reason in its
+debug log. So the usage read starts Claude Code with `debugFile` on a private file in `claude-usage-log/` of
+the state folder (`src/backend/claude-usage-log.ts`), takes only the line "Failed to load usage data" and
+deletes the file. The limit then has `readFailedCause`: `connection`, `rateLimited` (HTTP 429) or `refused`
+(HTTP 401 or 403). The text of the log never goes to a client or a log. The line is not a contract of
+Claude Code: when it is missing or not known, the limit has only `readFailed`. For example,
+`CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` stops the request with no error line. Unlike `readFailedReason`, the
+cause does not replace a last reading that is still valid.
+
 An expired sign-in token that the reader finds in the provider's own file (Kimi) sends no request, so it starts no
 wait, also not from the refresh or the reading before it: the first read after the CLI renewed the token gets the usage. **Refresh usage** still says that the
 usage could not be read while the token is expired.
@@ -3535,7 +3561,8 @@ in the order of the agent usage route. The frozen codec keeps the order of the l
 value only when it is valid, and
 `readFailedReason` only with `readFailed`. The client refuses a malformed value, and a
 `readFailedReason` without `readFailed`. It drops a reason that it does not know and keeps the
-read failure, as the agent usage route does. A peer without the capability gets the frozen shape. The
+read failure, as the agent usage route does. `readFailedCause` goes with `readFailedReason` on both routes
+and in the event; a client that does not know the field or the value drops it. A peer without the capability gets the frozen shape. The
 side-route option `providerAccountUsage` is `"send"` on the host and `"receive"` on the clients.
 `team-api-routes-e2e` checks both directions and protocol 9.
 
@@ -3696,9 +3723,11 @@ the old provider value. No SQL migration is required.
 The ACP registry uses `https://cdn.agentclientprotocol.com/registry/v1/latest/registry.json`.
 Registry installation records are separate from saved custom-agent configuration. Native and npm
 distributions use staged installation and published integrity data. A `uvx` entry requires `uvx`
-on the host. An ACP initialization check runs before activation. Failed or cancelled preparation
-keeps the previous command. Removal stops the idle ACP runtime and removes managed files only;
-it keeps saved agent IDs, settings, secrets, workspaces, and conversations. Manual commands remain
+on the host. A `.tar.bz2` entry, such as Goose, requires `bzip2` on a Linux host, because GNU `tar`
+starts it; `scripts/hosting/packages.txt` installs it on servers. Other archive types, such as
+`.tar.xz`, are refused before the download. An ACP initialization check runs before activation.
+Failed or cancelled preparation keeps the previous command. Removal stops the idle ACP runtime and
+removes managed files only; it keeps saved agent IDs, settings, secrets, workspaces, and conversations. Manual commands remain
 available. Installation always targets the selected host.
 
 ## Pi

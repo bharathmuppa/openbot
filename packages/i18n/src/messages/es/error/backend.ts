@@ -224,6 +224,8 @@ export const messages = {
   "error.backend.routineRunGone": "Esta ejecución de la rutina ya no existe.",
   "error.backend.routineProviderFailures":
     "Las solicitudes al proveedor fallaron en las últimas tres ejecuciones programadas de «{name}». La programación sigue activa. Revisa el historial de ejecuciones y el modelo del agente.",
+  "error.backend.routineProviderFailuresSlowed":
+    "Las solicitudes al proveedor fallaron en las últimas tres ejecuciones programadas de «{name}». OpenBot la ejecuta con menos frecuencia hasta que una ejecución funcione. Revisa el historial de ejecuciones y el modelo del agente.",
   "error.backend.routineRunFailedNoReason":
     "La ejecución se detuvo con un error, pero no llegó ningún motivo. Abre la ejecución para ver qué hizo el agente.",
   "error.backend.routineRunNotStarted":
@@ -463,6 +465,8 @@ export const messages = {
     "{provider} no puede usar el servidor MCP {name} porque no acepta el nombre de herramienta {tool}. Otros proveedores pueden seguir usando {name}.",
   "error.backend.mcpServerToolSchemaUnsupported":
     "{provider} no puede usar el servidor MCP {name}, porque su herramienta {tool} tiene un formato de entrada que {provider} no admite. Los agentes de {provider} funcionan sin {name}. Los agentes con otros proveedores aún pueden usarlo.",
+  "error.backend.mcpServerToolsLeftOut":
+    "{provider} no acepta estas herramientas del servidor MCP {name}: {tools}. Las demás herramientas de {name} funcionan. Los agentes con otros proveedores pueden usar todas sus herramientas.",
   "error.backend.mcpServerToolCheckPending":
     "Los agentes de {provider} no usan el servidor MCP {name} en este chat, porque {name} no envió su lista de herramientas a tiempo. Un chat posterior puede usar {name} cuando OpenBot haya revisado sus herramientas.",
   "error.backend.mcpServerStartAbandoned":
